@@ -21,10 +21,10 @@ dependencies = [
     # Configuration management
     "python-dotenv>=1.0.0,<2",
     # Logging
-    "structlog>=24.0.0,<25",
+    "structlog>=24.0.0,<27",
     # CLI support
-    "typer>=0.12,<0.26",
-    "rich>=13.0.0,<14",
+    "typer>=0.12,<0.30",
+    "rich>=13.0.0,<16",
     "tqdm>=4.0,<5",
     # String similarity (used in core decompose and evaluation)
     "rapidfuzz>=3.14.3,<4",
@@ -38,7 +38,7 @@ dependencies = [
     "flask>=3.0.0,<4",
     "flask-cors>=6.0.0,<7",
     "nltk>=3.9.2,<4",
-    "reportlab==4.4.10",
+    "reportlab>=4.4.10,<6",
     "jsonschema>=4.26.0,<5",
 ]
 
@@ -66,16 +66,12 @@ Documentation = "https://valtron.ai/docs/"
 dev = [
     "pytest>=9.0.3,<10",
     "pytest-asyncio>=1.0.0,<2",
-    "pytest-cov>=4.1.0,<5",
-    # NOTE: known CVEs at 24.10.0 (see GHSA-v53h-f6m7-xcgm and others,
-    # arbitrary file write via unsanitized cache filename); the fix
-    # requires black>=26.3.1, but that reformats ~40 files repo-wide, which
-    # would conflict with other pending PR changes right now. Left pinned
-    # until those land.
-    "black>=24.0.0,<25",
-    "ruff>=0.3.0,<0.4",
-    "mypy>=1.9.0,<2",
-    "ipython>=8.0.0,<9",
+    "pytest-cov>=4.1.0,<8",
+    # >=26.3.1 for GHSA-v53h-f6m7-xcgm (arbitrary file write via cache filename)
+    "black>=26.3.1,<27",
+    "ruff>=0.3.0,<0.18",
+    "mypy>=1.9.0,<3",
+    "ipython>=8.0.0,<10",
 ]
 
 [tool.uv]
@@ -97,8 +93,10 @@ line-length = 100
 target-version = "py312"
 
 [tool.ruff.lint]
-# extend-select (not select) so ruff's existing default checks (E4, E7, E9, F)
-# keep running unchanged; this only adds complexity/size gates on top of them.
+# select pins the base rule set to E4, E7, E9, F explicitly, since newer ruff
+# releases widened the built-in default; extend-select only adds
+# complexity/size gates on top of it.
+select = ["E4", "E7", "E9", "F"]
 # See ARCHITECTURE_PROPOSAL.md's "Code quality gates" section: C901 is
 # cyclomatic complexity; PLR0911/PLR0912/PLR0915 (returns/branches/statements)
 # are the closest practical proxy this toolchain has for cognitive complexity,
