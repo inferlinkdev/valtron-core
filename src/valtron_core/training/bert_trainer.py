@@ -175,7 +175,6 @@ class BERTTrainer:
             warmup_steps=warmup_steps,
             weight_decay=weight_decay,
             learning_rate=learning_rate,
-            logging_dir=str(self.output_dir / "logs"),
             logging_steps=100,
             eval_strategy="steps",
             eval_steps=eval_steps,
