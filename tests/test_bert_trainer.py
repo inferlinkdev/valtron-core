@@ -83,7 +83,7 @@ class TestBERTTrainer:
 
         with tempfile.TemporaryDirectory() as tmpdir:
             trainer = BERTTrainer(
-                model_name="prajjwal1/bert-tiny",  # Use tiny BERT for faster testing
+                model_name="google/bert_uncased_L-2_H-128_A-2",  # Use tiny BERT for faster testing
                 output_dir=tmpdir,
             )
 
